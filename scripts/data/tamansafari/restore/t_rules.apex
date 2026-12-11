@@ -27,18 +27,18 @@ log += '\nT5 Produk All Locations di deal Bogor -> ' + (r3.isSuccess()?'OK':'GAG
 // T6: set termin 3 -> jadwal otomatis
 o1 = [SELECT Id, Amount FROM Opportunity WHERE Id=:o1.Id];
 o1.Payment_Terms__c=3; update o1;
-List<Payment__c> ps = [SELECT Term_Number__c, Amount__c, Due_Date__c, Status__c FROM Payment__c WHERE Opportunity__c=:o1.Id ORDER BY Term_Number__c];
-Decimal sum=0; for (Payment__c p: ps) sum+=p.Amount__c;
+List<Taman_Payment__c> ps = [SELECT Term_Number__c, Amount__c, Due_Date__c, Status__c FROM Taman_Payment__c WHERE Opportunity__c=:o1.Id ORDER BY Term_Number__c];
+Decimal sum=0; for (Taman_Payment__c p: ps) sum+=p.Amount__c;
 log += '\nT6 Termin 3 -> '+ps.size()+' payment, total='+sum+' amount='+o1.Amount+' ('+(sum==o1.Amount?'OK':'TIDAK SAMA')+')';
 // T7: ubah termin jadi 2 saat belum Paid -> jadwal dibuat ulang
 o1.Payment_Terms__c=2; Database.SaveResult r7=Database.update(o1,false);
-Integer c2=[SELECT COUNT() FROM Payment__c WHERE Opportunity__c=:o1.Id];
+Integer c2=[SELECT COUNT() FROM Taman_Payment__c WHERE Opportunity__c=:o1.Id];
 log += '\nT7 Ubah termin 3->2 -> '+(r7.isSuccess()?'sukses':'ditolak '+r7.getErrors()[0].getMessage())+', jumlah payment='+c2;
 // T8: closed won tanpa PO / tanpa lunas
 o1.StageName='Closed Won'; Database.SaveResult r8=Database.update(o1,false);
 log += '\nT8 Closed Won tanpa PO & belum lunas -> '+(r8.isSuccess()?'LOLOS (SALAH)':'DITOLAK OK: '+r8.getErrors()[0].getMessage());
 // T9: lunas + PO -> closed won ok
-List<Payment__c> allp=[SELECT Id FROM Payment__c WHERE Opportunity__c=:o1.Id]; for(Payment__c p: allp) p.Status__c='Paid'; update allp;
+List<Taman_Payment__c> allp=[SELECT Id FROM Taman_Payment__c WHERE Opportunity__c=:o1.Id]; for(Taman_Payment__c p: allp) p.Status__c='Paid'; update allp;
 o1.PO_Number__c='PO-TEST'; o1.StageName='Closed Won'; Database.SaveResult r9=Database.update(o1,false);
 log += '\nT9 Lunas + PO -> Closed Won '+(r9.isSuccess()?'OK':'GAGAL: '+r9.getErrors()[0].getMessage());
 // T10: Closed Lost tanpa alasan

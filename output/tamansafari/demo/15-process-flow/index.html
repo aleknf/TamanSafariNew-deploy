@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Taman Safari — How Does the Process Work?</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #fff; }
+  #canvas {
+    position: relative; width: 1600px; height: 900px; overflow: hidden;
+    font-family: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+    color: #0E3B22;
+    background:
+      radial-gradient(circle at 12% 92%, #d5eadb 0 120px, transparent 121px),
+      radial-gradient(circle at 70% 30%, #dbeee0 0 150px, transparent 151px),
+      radial-gradient(circle at 95% 80%, #d5eadb 0 110px, transparent 111px),
+      radial-gradient(circle at 40% 6%, #dbeee0 0 90px, transparent 91px),
+      #EBF5EE;
+  }
+  .abs { position: absolute; }
+  .card {
+    position: absolute; background: #fff; border-radius: 18px;
+    box-shadow: 0 6px 18px rgba(14, 59, 34, 0.12);
+  }
+  svg.ic { width: 100%; height: 100%; fill: none; stroke: currentColor;
+           stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+  h1 { position: absolute; left: 545px; top: 38px; font-size: 46px; font-weight: 800;
+       letter-spacing: -0.5px; color: #0E3B22; }
+
+  .brand { left: 1300px; top: 18px; width: 270px; height: 86px; border-radius: 43px;
+           display: flex; align-items: center; gap: 12px; padding: 0 22px; }
+  .brand img { height: 70px; }
+  .brand .by { font-size: 13px; line-height: 1.25; color: #3d5a47; }
+  .brand .by b { display: block; font-size: 17px; color: #00742D; }
+
+  /* Channels */
+  .channels { left: 40px; top: 28px; width: 470px; height: 96px; padding: 10px 18px; }
+  .channels .t { text-align: center; font-size: 20px; font-weight: 700; color: #00742D; }
+  .row { display: flex; justify-content: space-around; margin-top: 8px; }
+  .ch { display: flex; flex-direction: column; align-items: center; font-size: 12.5px; color: #24402f; }
+  .ch .i { width: 30px; height: 30px; color: #00742D; margin-bottom: 3px; }
+
+  /* CRM */
+  .crm { left: 40px; top: 150px; width: 470px; height: 340px; padding: 16px 22px; }
+  .crm .hd { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; justify-content: center; }
+  .pill-sf { background: #00742D; color: #fff; font-size: 13px; font-weight: 700;
+             padding: 6px 14px; border-radius: 20px; }
+  .crm .hd span.t { font-size: 19px; white-space: nowrap; font-weight: 700; color: #0E3B22; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tile { background: #0B6B35; color: #fff; border-radius: 6px; height: 58px;
+          display: flex; align-items: center; justify-content: center; text-align: center;
+          font-size: 15.5px; font-weight: 600; padding: 0 10px; line-height: 1.2; }
+
+  /* Data */
+  .data { left: 40px; top: 545px; width: 470px; height: 150px; padding: 14px 18px; }
+  .data .row { margin-top: 0; }
+  .db { display: flex; flex-direction: column; align-items: center; text-align: center;
+        font-size: 15px; font-weight: 600; width: 140px; line-height: 1.2; }
+  .db .i { width: 64px; height: 64px; border-radius: 50%; background: #2F8F55; color: #fff;
+           padding: 15px; margin-bottom: 8px; }
+  .data .cap { text-align: center; font-size: 13px; color: #3d5a47; margin-top: 6px; font-style: italic; }
+
+  /* Center */
+  .ring-wrap { left: 585px; top: 255px; width: 430px; height: 430px; border-radius: 50%;
+               background: rgba(255,255,255,0.55); border: 2px solid #9cc7a9; }
+  .banner { left: 560px; top: 210px; width: 480px; height: 90px; border-radius: 45px;
+            background: linear-gradient(90deg, #00742D, #3FA866); color: #fff;
+            display: flex; align-items: center; gap: 16px; padding: 0 22px;
+            box-shadow: 0 6px 18px rgba(0,116,45,0.25); }
+  .banner .i { width: 62px; height: 62px; border-radius: 50%; border: 3px solid #fff;
+               padding: 12px; flex: none; }
+  .banner .t { font-size: 25px; font-weight: 700; line-height: 1.15; }
+  .harm { left: 560px; top: 184px; width: 480px; text-align: center; font-style: italic;
+          font-weight: 600; font-size: 18px; color: #0B6B35; }
+  .core { left: 715px; top: 390px; width: 170px; height: 170px; border-radius: 50%;
+          background: #fff; box-shadow: 0 4px 16px rgba(14,59,34,0.15);
+          display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .core .i { width: 78px; height: 78px; color: #00742D; }
+  .core .t { font-size: 15px; font-weight: 700; text-align: center; line-height: 1.2; margin-top: 4px; }
+  .rl { font-style: italic; font-weight: 700; font-size: 19px; color: #0E3B22; }
+
+  /* Right flow */
+  .lbl { text-align: center; font-size: 18px; font-weight: 600; color: #0B6B35; line-height: 1.2; }
+  .act { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 18px 10px; }
+  .act .i { width: 78px; height: 78px; border-radius: 50%; background: #00742D; color: #fff;
+            padding: 19px; margin-bottom: 12px; }
+  .act .t { font-size: 18px; font-weight: 700; line-height: 1.2; }
+  .act .s { font-size: 13.5px; line-height: 1.3; margin-top: 6px; color: #3d5a47; }
+  .act.hot .t { color: #B4361E; }
+  .act.hot .i { background: #B4361E; }
+
+  .exp { left: 1395px; top: 175px; width: 185px; height: 575px; padding: 18px 14px;
+         display: flex; flex-direction: column; justify-content: space-between; }
+  .ex { display: flex; align-items: center; gap: 10px; font-size: 15.5px; font-weight: 600;
+        color: #C77A06; line-height: 1.2; }
+  .ex .i { width: 34px; height: 34px; flex: none; color: #E09A1A; }
+
+  /* Bottom loop */
+  .bot { display: flex; flex-direction: column; align-items: center; justify-content: center;
+         text-align: center; height: 98px; padding-top: 4px; }
+  .bot .i { width: 52px; height: 52px; border-radius: 50%; background: #0B6B35; color: #fff;
+            padding: 12px; margin-bottom: 6px; }
+  .bot .t { font-size: 17px; font-weight: 700; color: #0B6B35; line-height: 1.15; }
+</style>
+</head>
+<body>
+<div id="canvas">
+
+  <!-- Arrows layer -->
+  <svg class="abs" style="left:0;top:0" width="1600" height="900">
+    <defs>
+      <marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" fill="#0E5A2E"/>
+      </marker>
+    </defs>
+    <g stroke="#0E5A2E" stroke-width="2.5" fill="none" marker-end="url(#ah)">
+      <path d="M275 124 V146"/>                         <!-- channels -> CRM -->
+      <path d="M275 545 V494"/>                         <!-- data -> CRM -->
+      <path d="M510 330 L600 380"/>                     <!-- CRM -> core -->
+      <path d="M510 640 L620 600"/>                     <!-- data -> core -->
+      <path d="M1015 470 H1040 V350 H1056"/>            <!-- core -> approval -->
+      <path d="M1040 470 V600 H1056"/>                  <!-- core -> redemption -->
+      <path d="M1208 300 H1222 V440 H1228"/>            <!-- approval -> terms -->
+      <path d="M1208 640 H1222 V490" marker-end="none"/>
+      <path d="M1368 465 H1390"/>                       <!-- terms -> experiences -->
+      <path d="M1488 750 V826 H1294"/>                  <!-- experiences -> analytics -->
+      <path d="M1058 826 H988"/>                        <!-- analytics -> tableau -->
+      <path d="M748 826 H668"/>                         <!-- tableau -> forecast -->
+      <path d="M428 826 H290 V700"/>                    <!-- forecast -> data/CRM loop -->
+    </g>
+  </svg>
+
+  <h1>How Does the Process Work?</h1>
+
+  <div class="card brand">
+    <img src="logo.png" alt="Taman Safari Indonesia">
+    <div class="by"><b>Taman Safari</b>Powered by Salesforce<br>Sales Cloud</div>
+  </div>
+
+  <!-- Channels -->
+  <div class="card channels">
+    <div class="t">Customer Channels</div>
+    <div class="row">
+      <div class="ch"><div class="i"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>Web Form</div>
+      <div class="ch"><div class="i"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>Email</div>
+      <div class="ch"><div class="i"><svg class="ic" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></div>Phone</div>
+      <div class="ch"><div class="i"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>Field Visit</div>
+      <div class="ch"><div class="i"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14a5 5 0 0 1 6 5"/></svg></div>Affiliates</div>
+    </div>
+  </div>
+
+  <!-- CRM -->
+  <div class="card crm">
+    <div class="hd"><span class="pill-sf">Salesforce</span><span class="t">Taman Safari Sales Cloud (CRM)</span></div>
+    <div class="grid">
+      <div class="tile">Corporate Account 360</div>
+      <div class="tile">Lead &amp; Pipeline</div>
+      <div class="tile">Field Visit Check-in</div>
+      <div class="tile">Quotation &amp; Approval</div>
+      <div class="tile">Payment Terms</div>
+      <div class="tile">CL · GEO · BEO</div>
+      <div class="tile">Affiliate Codes &amp; Commission</div>
+      <div class="tile">Activity Timeline</div>
+    </div>
+  </div>
+
+  <!-- Data sources -->
+  <div class="card data">
+    <div class="row">
+      <div class="db"><div class="i"><svg class="ic" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>Mekari</div>
+      <div class="db"><div class="i"><svg class="ic" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>Spreadsheets</div>
+      <div class="db"><div class="i"><svg class="ic" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>Other Systems</div>
+    </div>
+    <div class="cap">Separate systems today · existing data imported via templates</div>
+  </div>
+
+  <!-- Center -->
+  <div class="abs ring-wrap"></div>
+  <svg class="abs" style="left:585px;top:255px" width="430" height="430" viewBox="0 0 430 430">
+    <defs>
+      <marker id="ar" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+        <path d="M0,0 L8,4 L0,8 z" fill="#0E3B22"/>
+      </marker>
+    </defs>
+    <g fill="none" stroke-width="22" stroke-linecap="butt">
+      <path d="M93 165 A135 135 0 0 1 205 80"  stroke="#7FB98F"/>
+      <path d="M225 80 A135 135 0 0 1 340 160" stroke="#0E5A2E"/>
+      <path d="M347 180 A135 135 0 0 1 300 318" stroke="#E2A72E"/>
+      <path d="M285 330 A135 135 0 0 1 120 320" stroke="#2C9A8C"/>
+      <path d="M108 308 A135 135 0 0 1 85 185"  stroke="#3FA866"/>
+    </g>
+  </svg>
+  <div class="abs rl" style="left:627px;top:330px;transform:rotate(-58deg)">Capture</div>
+  <div class="abs rl" style="left:890px;top:318px;transform:rotate(48deg)">Visit</div>
+  <div class="abs rl" style="left:935px;top:510px;transform:rotate(-72deg)">Quote</div>
+  <div class="abs rl" style="left:745px;top:628px">Close &amp; Collect</div>
+  <div class="abs rl" style="left:604px;top:470px;transform:rotate(-80deg)">Grow</div>
+
+  <div class="abs core">
+    <div class="i"><svg class="ic" viewBox="0 0 24 24"><path d="M3 21V9l9-5 9 5v12"/><path d="M8 21v-6h8v6"/><path d="M8 11h1M15 11h1"/></svg></div>
+    <div class="t">Corporate<br>Client</div>
+  </div>
+
+  <div class="abs harm">Unify</div>
+  <div class="abs banner">
+    <div class="i"><svg class="ic" viewBox="0 0 24 24" style="stroke:#fff"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
+    <div class="t">One Source of Truth:<br>Corporate Pipeline</div>
+  </div>
+
+  <!-- Automated actions -->
+  <div class="abs lbl" style="left:1050px;top:178px;width:330px">Automated<br>Business Rules</div>
+  <div class="card act" style="left:1058px;top:250px;width:150px;height:205px">
+    <div class="i"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg></div>
+    <div class="t">1-Click Approval</div>
+    <div class="s">Discount &gt; 20% routed to approver</div>
+  </div>
+  <div class="card act hot" style="left:1058px;top:500px;width:150px;height:220px">
+    <div class="i"><svg class="ic" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div>
+    <div class="t">Voucher Redemption</div>
+    <div class="s">Revenue &amp; 10% commission recorded instantly</div>
+  </div>
+  <div class="card act" style="left:1228px;top:360px;width:140px;height:210px">
+    <div class="i"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15h3"/></svg></div>
+    <div class="t">Payment Terms</div>
+    <div class="s">Auto schedule, locked after proposal</div>
+  </div>
+
+  <!-- Experiences -->
+  <div class="abs lbl" style="left:1385px;top:112px;width:205px">Client &amp; Partner<br>Experiences</div>
+  <div class="card exp">
+    <div class="ex"><div class="i"><svg class="ic" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></div>Branded Quotation PDF</div>
+    <div class="ex"><div class="i"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>Email to Client</div>
+    <div class="ex"><div class="i"><svg class="ic" viewBox="0 0 24 24"><path d="M7 3h10v18H7z"/><path d="M10 8h4M10 12h4M10 16h2"/></svg></div>Confirmation Letter, GEO &amp; BEO</div>
+    <div class="ex"><div class="i"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg></div>Partner Portal</div>
+    <div class="ex"><div class="i"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/></svg></div>Guest Voucher Redeem</div>
+    <div class="ex"><div class="i"><svg class="ic" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>Mobile Field Sales</div>
+  </div>
+
+  <!-- Bottom loop -->
+  <div class="abs lbl" style="left:1060px;top:740px;width:236px">Live Analytics</div>
+  <div class="card bot" style="left:1060px;top:778px;width:236px">
+    <div class="i"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+    <div class="t">Sales Leaderboard</div>
+  </div>
+  <div class="abs lbl" style="left:750px;top:740px;width:240px">Executive Visibility</div>
+  <div class="card bot" style="left:750px;top:778px;width:240px">
+    <div class="i"><svg class="ic" viewBox="0 0 24 24"><path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-6"/></svg></div>
+    <div class="t">Tableau Next Dashboards</div>
+  </div>
+  <div class="abs lbl" style="left:430px;top:740px;width:240px">Actionable Targets</div>
+  <div class="card bot" style="left:430px;top:778px;width:240px">
+    <div class="i"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div>
+    <div class="t">Forecast vs Target</div>
+  </div>
+
+</div>
+</body>
+</html>

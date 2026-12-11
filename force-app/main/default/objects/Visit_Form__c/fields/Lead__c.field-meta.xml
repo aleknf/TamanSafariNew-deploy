@@ -1,13 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deleteConstraint>SetNull</deleteConstraint>
     <fullName>Lead__c</fullName>
     <label>Lead</label>
-    <externalId>false</externalId>
-    <trackTrending>false</trackTrending>
-    <type>Lookup</type>
     <referenceTo>Lead</referenceTo>
     <relationshipLabel>Visit Forms</relationshipLabel>
     <relationshipName>Visit_Forms</relationshipName>
-    <deleteConstraint>SetNull</deleteConstraint>
-    <required>false</required>
+    <type>Lookup</type>
 </CustomField>

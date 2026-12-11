@@ -23,8 +23,8 @@
     <redirectToCustomDomain>false</redirectToCustomDomain>
     <referrerPolicyOriginWhenCrossOrigin>true</referrerPolicyOriginWhenCrossOrigin>
     <selfRegPage>CommunitiesSelfReg</selfRegPage>
-    <siteAdmin>demo.me@sdo.com</siteAdmin>
-    <siteGuestRecordDefaultOwner>demo.me@sdo.com</siteGuestRecordDefaultOwner>
+    <siteAdmin>alek.desember2026@sdo.demo</siteAdmin>
+    <siteGuestRecordDefaultOwner>alek.desember2026@sdo.demo</siteGuestRecordDefaultOwner>
     <siteType>ChatterNetwork</siteType>
     <urlPathPrefix>tamansafari</urlPathPrefix>
 </CustomSite>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>Account-Account Layout - Partner Taman Safari</members>
+        <members>Account-Account Layout - Taman Safari</members>
+        <members>Contact-SDO - Contact - Taman Safari</members>
+        <members>Lead-Lead Layout - Taman Safari</members>
+        <members>Opportunity-Opportunity Layout - Taman Safari</members>
+        <members>Affiliate_Code__c-Affiliate Code Layout</members>
+        <members>Commission_Statement__c-Commission Statement Layout</members>
+        <members>Redemption__c-Redemption Layout</members>
+        <name>Layout</name>
+    </types>
+    <types>
+        <members>Lead_Taman_Safari</members>
+        <members>Opportunity_Taman_Safari</members>
+        <members>Contact_Record_Page</members>
+        <members>Event_Record_Page</members>
+        <members>Taman_Safari_UtilityBar</members>
+        <name>FlexiPage</name>
+    </types>
+    <types>
+        <members>Taman_Safari</members>
+        <name>CustomApplication</name>
+    </types>
+    <types>
+        <members>images_2</members>
+        <name>ContentAsset</name>
+    </types>
+    <types>
+        <members>SDO_Images_Logos_Buttons</members>
+        <members>SDO_Images_Logos_Buttons/TamanSafariLogo</members>
+        <members>SDO_Images_Logos_Buttons/CompanyLogo</members>
+        <name>Document</name>
+    </types>
+    <types>
+        <members>TamanSafari_Corporate</members>
+        <name>Letterhead</name>
+    </types>
+    <types>
+        <members>Quote</members>
+        <name>Workflow</name>
+    </types>
+    <types>
+        <members>Quote.Quote_Discount_Approval</members>
+        <name>ApprovalProcess</name>
+    </types>
+    <types>
+        <members>Taman_Safari_Reports</members>
+        <members>Taman_Safari_Reports/Hall_of_Fame_Sales</members>
+        <name>Report</name>
+    </types>
+    <types>
+        <members>Taman_Safari_Dashboards</members>
+        <members>Taman_Safari_Dashboards/Hall_of_Fame_Sales_Dashboard</members>
+        <name>Dashboard</name>
+    </types>
+    <types>
+        <members>Taman_Safari_Admin_Access</members>
+        <members>Opportunity_Payment_Access</members>
+        <members>Geo_Check_In_Access</members>
+        <members>Taman_Safari_Field_Access</members>
+        <members>Taman_Safari_Affiliate_Portal_View</members>
+        <members>Taman_Safari_Guest_Redeem_Access</members>
+        <members>Forecast_Access</members>
+        <name>PermissionSet</name>
+    </types>
+    <version>67.0</version>
+</Package>

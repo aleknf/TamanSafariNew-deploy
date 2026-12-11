@@ -15,9 +15,9 @@ private class OpportunityPaymentSchedulerTest {
   @IsTest
   static void splitsEquallyWithRemainderOnLastTerm() {
     Opportunity o = mk(100, 3);
-    List<Payment__c> p = [
+    List<Taman_Payment__c> p = [
       SELECT Term_Number__c, Percentage__c, Amount__c
-      FROM Payment__c
+      FROM Taman_Payment__c
       WHERE Opportunity__c = :o.Id
       ORDER BY Term_Number__c
     ];
@@ -35,24 +35,24 @@ private class OpportunityPaymentSchedulerTest {
     Opportunity o = mk(1000, 2);
     o.Payment_Terms__c = 4;
     update o;
-    Assert.areEqual(4, [SELECT COUNT() FROM Payment__c WHERE Opportunity__c = :o.Id]);
+    Assert.areEqual(4, [SELECT COUNT() FROM Taman_Payment__c WHERE Opportunity__c = :o.Id]);
   }
 
   @IsTest
   static void keepsScheduleOnceAPaymentIsPaid() {
     Opportunity o = mk(1000, 2);
-    Payment__c first = [SELECT Id FROM Payment__c WHERE Opportunity__c = :o.Id AND Term_Number__c = 1];
+    Taman_Payment__c first = [SELECT Id FROM Taman_Payment__c WHERE Opportunity__c = :o.Id AND Term_Number__c = 1];
     first.Status__c = 'Paid';
     update first;
     o.Amount = 2000;
     update o;
-    Assert.areEqual(2, [SELECT COUNT() FROM Payment__c WHERE Opportunity__c = :o.Id]);
+    Assert.areEqual(2, [SELECT COUNT() FROM Taman_Payment__c WHERE Opportunity__c = :o.Id]);
     Assert.areEqual(500, [SELECT Total_Paid__c FROM Opportunity WHERE Id = :o.Id].Total_Paid__c);
   }
 
   @IsTest
   static void noTermsMeansNoPayments() {
     Opportunity o = mk(1000, null);
-    Assert.areEqual(0, [SELECT COUNT() FROM Payment__c WHERE Opportunity__c = :o.Id]);
+    Assert.areEqual(0, [SELECT COUNT() FROM Taman_Payment__c WHERE Opportunity__c = :o.Id]);
   }
 }

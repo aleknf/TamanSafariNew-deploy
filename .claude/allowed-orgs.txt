@@ -10,3 +10,4 @@ sandbox-demo
 trial-*
 scratch-*
 TamanSafari
+des26-sdo

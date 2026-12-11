@@ -5,7 +5,7 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>GeoLocation_API_Key</shortDescription>
-        <value>41a37272ac3c4c0b83b23eeb588262f2</value>
+        <value>REPLACE_WITH_GEOAPIFY_API_KEY</value>
     </labels>
     <labels>
         <fullName>Geolocation_URL</fullName>

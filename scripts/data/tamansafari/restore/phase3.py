@@ -1,6 +1,6 @@
 from restore_lib import *
 m=idmap()
-OWN={'005Bh000006MpN0IAK':'00571000009vRntAAE','005Bh000006LFYbIAO':'00571000009wHXxAAM'}
+OWN={'005Bh000006MpN0IAK':'005gL00000S2ITlQAN','005Bh000006LFYbIAO':'005gL00000S2IWzQAN'}  # manager, sales rep des26-sdo
 m.update(OWN); save_idmap(m)
 rt=query("SELECT Id FROM RecordType WHERE SobjectType='Opportunity' AND DeveloperName='Taman_Safari'")[0]['Id']
 ops=load('Opportunity'); final={}

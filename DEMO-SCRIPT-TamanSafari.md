@@ -16,7 +16,7 @@ Setiap adegan berisi **Aksi layar** (yang dilakukan) dan **Narasi** (yang diucap
 |---|---|---|
 | 1 | Dua browser terpisah | Chrome biasa untuk Sales, Incognito untuk Partner — supaya tidak perlu logout |
 | 2 | Login Sales | `demo.me@sdo.com`, buka **App Launcher → Taman Safari** |
-| 3 | Login Partner | `ahmad.nfirdaus+zainal@langitkreasi.com` / `Slipi2026` |
+| 3 | Login Partner | `ahmad.nfirdaus+zainal@langitkreasi.com` / password: diset terpisah, tidak ditulis di repo |
 | 4 | Izin lokasi browser | Wajib **Allow** — adegan check-in butuh GPS |
 | 5 | Zoom browser 100% | Supaya teks terbaca di video |
 | 6 | Bersihkan Event uji | Hapus Event `Check-In ...` sisa percobaan agar timeline bersih |

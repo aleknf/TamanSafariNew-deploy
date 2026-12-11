@@ -25,16 +25,16 @@ public with sharing class OpportunityPaymentScheduler {
     Set<Id> hasPaid = new Set<Id>();
     for (AggregateResult ar : [
       SELECT Opportunity__c opp
-      FROM Payment__c
+      FROM Taman_Payment__c
       WHERE Opportunity__c IN :ids AND Status__c = 'Paid'
       GROUP BY Opportunity__c
     ]) {
       hasPaid.add((Id) ar.get('opp'));
     }
 
-    List<Payment__c> toDelete = [
+    List<Taman_Payment__c> toDelete = [
       SELECT Id
-      FROM Payment__c
+      FROM Taman_Payment__c
       WHERE
         Opportunity__c IN :ids
         AND Opportunity__c NOT IN :hasPaid
@@ -42,7 +42,7 @@ public with sharing class OpportunityPaymentScheduler {
     ];
     delete toDelete;
 
-    List<Payment__c> toInsert = new List<Payment__c>();
+    List<Taman_Payment__c> toInsert = new List<Taman_Payment__c>();
     for (Opportunity o : candidates) {
       if (hasPaid.contains(o.Id)) {
         continue;
@@ -59,8 +59,8 @@ public with sharing class OpportunityPaymentScheduler {
   // Equal split: every term gets round(100/n, 2) percent; the last term takes
   // the rounding remainder so percentages sum to 100 and amounts sum to Amount.
   @TestVisible
-  private static List<Payment__c> build(Opportunity o, Integer n) {
-    List<Payment__c> res = new List<Payment__c>();
+  private static List<Taman_Payment__c> build(Opportunity o, Integer n) {
+    List<Taman_Payment__c> res = new List<Taman_Payment__c>();
     Decimal basePct = (100.0 / n).setScale(2);
     Decimal total = o.Amount == null ? 0 : o.Amount;
     Decimal pctSum = 0;
@@ -71,7 +71,7 @@ public with sharing class OpportunityPaymentScheduler {
       pctSum += pct;
       amtSum += amt;
       res.add(
-        new Payment__c(
+        new Taman_Payment__c(
           Opportunity__c = o.Id,
           Term_Number__c = i,
           Percentage__c = pct,

@@ -22,11 +22,6 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Opportunity.SDO_Sales_Partner_Owner__c</field>
-        <readable>true</readable>
-    </fieldPermissions>
-    <fieldPermissions>
-        <editable>true</editable>
         <field>Redemption__c.Affiliate_Code__c</field>
         <readable>true</readable>
     </fieldPermissions>

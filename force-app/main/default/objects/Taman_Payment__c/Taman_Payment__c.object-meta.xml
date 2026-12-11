@@ -6,7 +6,7 @@
     <enableFeeds>false</enableFeeds>
     <enableHistory>true</enableHistory>
     <enableReports>true</enableReports>
-    <label>Payment</label>
+    <label>Taman Payment</label>
     <nameField>
         <displayFormat>PAY-{0000}</displayFormat>
         <label>Payment No</label>

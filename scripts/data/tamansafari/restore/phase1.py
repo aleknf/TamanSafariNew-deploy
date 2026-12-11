@@ -2,6 +2,8 @@ from restore_lib import *
 m=idmap()
 # Account (skip sampel entitlement bawaan SDO)
 acc=[a for a in load('Account') if a['Name']!='Sample Account for Entitlements']
+rt_acc=query("SELECT Id FROM RecordType WHERE SobjectType='Account' AND DeveloperName='Account_Taman_Safari'")[0]['Id']
+for a in acc: a['RecordTypeId']=rt_acc
 print('Account',len(tree_insert('Account',acc,m)))
 con=load('Contact')
 for c in con: c['AccountId']=m.get(c['AccountId']) if c.get('AccountId') else None

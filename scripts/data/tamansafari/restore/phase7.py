@@ -1,6 +1,6 @@
 from restore_lib import *
 m=idmap()
-B='/Users/macbooklks1/Downloads/TamanSafari-BACKUP-20260916/data/siap-impor/'
+B='/Users/aleknurfatman/Downloads/LKS/Project/salesforce/TamanSafariNew-deploy-main/data/'
 rt=query("SELECT Id FROM RecordType WHERE SobjectType='Account' AND DeveloperName='Account_Pertner_TS'")[0]['Id']
 accs=[a for a in json.load(open(B+'Account.json'))['records'] if a.get('Type')=='Partner' or a['Name']=='Cipta Travel, PT']
 rows=[]; 

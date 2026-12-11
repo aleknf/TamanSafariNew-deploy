@@ -5,7 +5,7 @@
  */
 public with sharing class GeoapifyService {
   @TestVisible
-  private static final String API_KEY = '41a37272ac3c4c0b83b23eeb588262f2';
+  private static final String API_KEY = 'REPLACE_WITH_GEOAPIFY_API_KEY';
   private static final String GEOCODE_SEARCH_URL = 'https://api.geoapify.com/v1/geocode/search';
   private static final String GEOCODE_REVERSE_URL = 'https://api.geoapify.com/v1/geocode/reverse';
 

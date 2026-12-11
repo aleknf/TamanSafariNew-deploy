@@ -2,11 +2,11 @@
 Semua panggilan sf memakai -o TamanSafari. Peta Id lama -> baru disimpan di idmap.json."""
 import json, os, subprocess, tempfile
 
-ORG = 'TamanSafari'
-D = '/Users/macbooklks1/Downloads/TamanSafariNew-deploy/backup/TamanSafari-BACKUP-20261022/data/'
+ORG = 'des26-sdo'
+D = '/Users/aleknurfatman/Downloads/LKS/Project/salesforce/TamanSafariNew-deploy-main/backup/TamanSafari-BACKUP-20261022/data/'
 S = os.path.dirname(os.path.abspath(__file__))
 MAP = S + '/idmap.json'
-PROJ = '/Users/macbooklks1/Downloads/TamanSafariNew-deploy'
+PROJ = '/Users/aleknurfatman/Downloads/LKS/Project/salesforce/TamanSafariNew-deploy-main'
 
 
 def sf(args, check=True):

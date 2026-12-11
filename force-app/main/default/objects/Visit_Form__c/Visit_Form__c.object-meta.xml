@@ -1,27 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
-    <actionOverrides><actionName>Accept</actionName><type>Default</type></actionOverrides>
-    <allowInChatterGroups>false</allowInChatterGroups>
-    <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <comment>Action override created by Lightning App Builder during activation.</comment>
+        <content>Visit_Form_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <skipRecordTypeSelect>false</skipRecordTypeSelect>
+        <type>Flexipage</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <comment>Action override created by Lightning App Builder during activation.</comment>
+        <content>Visit_Form_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <skipRecordTypeSelect>false</skipRecordTypeSelect>
+        <type>Flexipage</type>
+    </actionOverrides>
     <deploymentStatus>Deployed</deploymentStatus>
-    <description>Kunjungan lapangan sales (check-in/out, bukti foto &amp; tanda tangan, skor, audit AI). Skema direkonstruksi dari kode.</description>
+    <description>Field visit record: check-in and check-out telemetry, proof, qualification, telemetry score (field-visit-core) and AI scoring, verification and investigation (visit-ai-scoring).</description>
     <enableActivities>true</enableActivities>
-    <enableBulkApi>true</enableBulkApi>
-    <enableFeeds>false</enableFeeds>
-    <enableHistory>false</enableHistory>
     <enableReports>true</enableReports>
-    <enableSearch>true</enableSearch>
-    <enableSharing>true</enableSharing>
-    <enableStreamingApi>true</enableStreamingApi>
     <label>Visit Form</label>
     <nameField>
-        <displayFormat>VF-{0000000}</displayFormat>
-        <label>Visit Number</label>
-        <trackHistory>false</trackHistory>
+        <displayFormat>VF-{000000}</displayFormat>
+        <label>Visit Form Name</label>
         <type>AutoNumber</type>
     </nameField>
     <pluralLabel>Visit Forms</pluralLabel>
-    <searchLayouts></searchLayouts>
     <sharingModel>Private</sharingModel>
-    <visibility>Public</visibility>
 </CustomObject>
